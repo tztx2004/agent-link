@@ -9,7 +9,7 @@ Common React patterns enforced across all frontend and refactoring work. These r
 This section applies whenever a task **touches or evaluates** a React component or hook, in two modes:
 
 - **Build mode** — you are creating, modifying, or refactoring a component or hook.
-- **Review mode** — you are reviewing, auditing, or diagnosing one without being asked to change it (e.g. "find what's lacking", "이 컴포넌트 점검해줘", "갭 찾아줘", a `code-reviewer`/`refactor` evaluation pass).
+- **Review mode** — you are reviewing, auditing, or diagnosing one without being asked to change it (e.g. "find what's lacking", "이 컴포넌트 점검해줘", "갭 찾아줘", a `code-reviewer` pass).
 
 The seven skills below are the quality lenses for this work. Apply the ones relevant to what the change touches — a one-line copy fix does not need a coupling analysis, while a new data-fetching component needs most of them. If a skill is preloaded in your context, use its guidance directly; otherwise invoke it via the `Skill` tool when its lens applies.
 
@@ -222,7 +222,17 @@ Returning setters breaks cohesion — the hook no longer owns its state transiti
 
 ---
 
-## 5. useEffect: Derived State → Inline Computation
+## 5. useEffect: Only for External Systems
+
+`useEffect` is only for **synchronizing with external systems**. Do not use it for data fetching, deriving values, or handling events.
+
+| Purpose                    | Use instead                                           |
+| -------------------------- | ----------------------------------------------------- |
+| Data fetching              | Server Component, `useSuspenseQuery` (TanStack Query) |
+| Derived values             | Inline computation during render                      |
+| Event-driven state changes | The event handler                                     |
+| URL sync                   | `useSearchParams`, `router.push`                      |
+| External library setup     | `useEffect` with cleanup                              |
 
 Never use `useEffect` + `setState` to compute a value that can be derived directly during render.
 
@@ -239,4 +249,68 @@ useEffect(() => {
 
 ```tsx
 const fullName = `${user.firstName} ${user.lastName}`;
+```
+
+---
+
+## 6. One Component Per File
+
+Each file exports exactly **one component**. Extra components in the same file are allowed only as internal helpers that are **not exported**.
+
+```tsx
+// ui/UserCard.tsx — InternalAvatar is not exported, used only here
+function InternalAvatar({ src }: { src: string }) {
+  return <img src={src} alt="" />;
+}
+
+export function UserCard({ user }: UserCardProps) {
+  return (
+    <Card>
+      <InternalAvatar src={user.avatar} />
+      <span>{user.name}</span>
+    </Card>
+  );
+}
+```
+
+---
+
+## 7. Async Data Fetching
+
+- **Server Component first** (Next.js): fetch in an async Server Component; use client-side fetching only when interactivity requires it.
+- **Query factories**: organize TanStack queries in factories that own the cache keys and fetchers (`rules/tanstack_query.md`).
+- **`useSuspenseQuery`** for client reads, wrapped in `<Suspense>` and `<ErrorBoundary>` at the call site; mutations follow the project's mutation pattern.
+
+```ts
+// api/userQueries.ts
+export const userQueries = {
+  all: () => ({ queryKey: ["users"] }),
+  detail: (id: string) => ({ queryKey: ["users", "detail", id], queryFn: () => fetchUser(id) }),
+};
+
+// model/useUserDetail.ts
+export function useUserDetail(userId: string) {
+  const { data: user } = useSuspenseQuery(userQueries.detail(userId));
+  return { user };
+}
+```
+
+---
+
+## 8. Error Handling
+
+- Catch and display errors declaratively with `<ErrorBoundary>` at the feature boundary.
+- `try-catch` belongs only in the data layer (query functions, server actions) — never inside component render logic.
+- Never swallow errors silently; propagate or display them.
+
+```tsx
+function OrdersPage() {
+  return (
+    <ErrorBoundary fallback={<ErrorFallback />}>
+      <Suspense fallback={<OrdersSkeleton />}>
+        <OrderList />
+      </Suspense>
+    </ErrorBoundary>
+  );
+}
 ```

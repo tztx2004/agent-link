@@ -129,7 +129,7 @@ prune_orphaned_links "$GEMINI_DIR/skills" "$AGENT_LINK_DIR/.agents/skills"
 
 echo "==> [Gemini/Antigravity] Linking core rules (Harness Diet)..."
 mkdir -p "$GEMINI_DIR/rules"
-CORE_RULES=("core_rules.md" "thinking_model.md" "verification.md")
+CORE_RULES=("core_rules.md" "verification.md")
 for rule_name in "${CORE_RULES[@]}"; do
   rule="$AGENT_LINK_DIR/rules/$rule_name"
   [ -e "$rule" ] || continue

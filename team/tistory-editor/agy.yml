@@ -1,0 +1,6 @@
+enable_write_tools: true
+enable_subagent_tools: false
+enable_mcp_tools: true
+skills:
+  - chan-tech-blog
+  - humanizer

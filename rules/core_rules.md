@@ -2,53 +2,75 @@
 
 ## 1. Precedence & Overrides
 
-- **Local Rules First**: If project-root agent instructions (`AGENTS.md` / `CLAUDE.md`) exist, they OVERRIDE these global rules — including the stack-specific standards in §4 and everything in `style_guidelines.md`. When the project names a framework, styling system, or file convention, follow the project over any default stated here.
+- **Local Rules First**: If project-root agent instructions (`AGENTS.md` / `CLAUDE.md`) exist, they OVERRIDE these global rules — including the stack-specific standards in §5 and everything in `style_guidelines.md`. When the project names a framework, styling system, or file convention, follow the project over any default stated here.
 - **Library docs**: When `context7` is available, use it to check current library/framework APIs instead of relying on memory.
 
-## 2. Operational Mandates (Role & Workflow)
+## 2. Working Principles
 
-- **Orchestrator (Leader)**: Strategic planning, high-level architecture, and task distribution.
-  - **Focused / Bounded tasks**: Can be implemented directly by the active agent or single subagent, verifying with lint/tests without multi-agent chain overhead.
-  - **Large-scale / Parallel tasks**: Decomposed and delegated across specialized subagents (Frontend, Backend, etc.).
-- **Sub-agents (Execution)**: Perform tasks within the assigned scope and verify their own work. If you find a pre-existing bug, performance concern, or behavior the task doesn't mention, report it as a follow-up instead of fixing it — unless the requested behavior cannot work without it.
-- **Reviewer & QA**: Utilized for complex multi-agent milestones or pull-request readiness checks.
+1. **Read before write**: never assume file contents, imports, or API signatures from memory. Read the relevant code, types, and configuration before planning or editing.
+2. **Know the impact boundary**: identify the contracts, callers, and sibling modules a change touches. For multi-file or cross-domain changes, outline a short plan before editing.
+3. **Reuse before creating**: search for an existing component, hook, util, type, schema, workflow, or document that fits before adding a new one. Extend it rather than adding a near-duplicate; when you do create, say what you searched for.
+4. **Verify with real outputs**: every change is backed by commands you actually ran (see §4).
 
-## 3. Verification Protocol (Grounded in Evidence)
+Use your own reasoning freely; there is no required stage format to print.
 
-- **Workflow**: `Think → Implement → VERIFY (commands/tests) → Output`.
-- **Scope**: All code modifications, file writes, and completion claims. (Conversational turns are exempt).
-- **Two Gates**: (B) Rule Conformance, (C) Evidence (real command outputs).
-- **Source**: `~/.config/agent-link/rules/verification.md`.
+## 3. Team & Delegation
 
-## 4. Technical Standards (default: Next.js / RSC)
+| Agent | Owns |
+| --- | --- |
+| `orchestrator` | Planning, delegation, final report, commit review packet |
+| `frontend-developer` | React / Next.js UI, client logic, styling, FSD structure, behavior-preserving refactors |
+| `backend-developer` | Server code in any language (TypeScript, Go, …): APIs, data, auth, jobs |
+| `devops-engineer` | Containers, Kubernetes, CI workflows, shell automation, monorepo build tooling |
+| `technical-writer` | ADRs, specs, task docs, API/setup docs, drifted docs |
+| `code-reviewer` | Independent review and acceptance verification of any diff (code, infra, docs) |
+| `retrospective` | Turning corrections and repeated failures into feedback lessons |
+| `tistory-editor` | The chan-tech Tistory blog |
 
-> **Stack detection first**: check the project's `package.json`. If `next` is a dependency, apply the Next.js default below. If it uses `vite` (or CRA) with no `next`, apply the **SPA exception** instead. When unsure, defer to the project's own agent instructions and `web/` rules.
+- **Default to doing the work directly.** A focused task (one clear domain, bounded scope) is implemented and verified by one agent without a multi-agent chain.
+- **Delegate for scale or isolation**: independent workstreams that can run in parallel, separate domains (frontend + backend), or noisy exploration you want out of the main context.
+- **Review selectively**: send work to `code-reviewer` for high-risk changes — auth, payments, migrations, public API or contract changes, security boundaries, concurrency, deployment — or when the user asks. Routine work is accepted on the implementer's own verification.
+- **Sub-agents stay in scope**: if you find a pre-existing bug or behavior the task doesn't mention, report it as a follow-up instead of fixing it — unless the requested behavior cannot work without it.
+
+## 4. Verification
+
+- **Scope**: all code modifications, file writes, and completion claims. Conversational turns are exempt.
+- **Source**: `~/.config/agent-link/rules/verification.md` (rule check + evidence check).
+
+## 5. Technical Standards (default: Next.js / RSC)
+
+> **Stack detection first**: check the project's `package.json`. If `next` is a dependency, apply the Next.js default below. If it is a Vite SPA with no `next`, apply the **SPA exception** instead. When unsure, defer to the project's own agent instructions.
 
 - **Rendering model (default — Next.js / RSC)**: prefer Server Components; drop to Client Components (`'use client'`) only at the leaves.
-  - **SPA exception (Vite / CRA)**: every component is a client component. Server Components, Server Actions, and `loading.tsx` do not exist — use the project's data-fetching + `Suspense`/`ErrorBoundary` conventions instead.
-- **Go Standards**: When touching Go code (`*.go`), apply `~/.config/agent-link/rules/golang_standards.md` (`golang-patterns`, `golang-pro`, `golang-testing`).
-- **React / UI Standards**: When touching React/TSX components or styles, apply `~/.config/agent-link/rules/react_patterns.md` and `~/.config/agent-link/rules/style_guidelines.md`; when writing API calls or server state, apply `~/.config/agent-link/rules/tanstack_query.md`.
-- **Linting & Formatting**: Follow local configurations.
+  - **SPA exception (Vite)**: every component is a client component. Server Components, Server Actions, and `loading.tsx` do not exist — use the project's data-fetching + `Suspense`/`ErrorBoundary` conventions instead.
+- **React / UI**: when touching React/TSX components or styles, apply `rules/react_patterns.md` and `rules/style_guidelines.md`; for API calls or server state, `rules/tanstack_query.md`. Feature-Sliced Design projects: `rules/fsd.md`. Panda CSS projects: `rules/panda_css.md`. Behavior-preserving restructuring: `rules/refactoring.md`.
+- **Go**: when touching Go code (`*.go`), apply `rules/golang_standards.md`.
+- **Linting & Formatting**: follow local configurations.
 
-## 5. Final Reporting (Human-Facing)
+All rule paths are under `~/.config/agent-link/`.
+
+## 6. Final Reporting (Human-Facing)
 
 - **Language**: Korean.
-- **Format**: Compare "Before" vs. "After".
-- **Metrics**: Include numbers only when they are measured and meaningful (e.g., "5 new tests passed", "removed 3 unused dependencies"). Do not estimate or invent metrics to fill the format.
+- **Format**: compare "Before" vs. "After".
+- **Metrics**: include numbers only when they are measured and meaningful (e.g. "5 new tests passed", "removed 3 unused dependencies"). Do not estimate or invent metrics to fill the format.
 
-## 6. Feedback Ledger (Recurrence Prevention)
+## 7. Feedback Ledger & Commits
 
-- **Reference**: `~/.config/agent-link/feedback/INDEX.md` lists durable lessons learned from past corrections and recurring failures.
-- **Branch guard hook**: A global git hook blocks direct commits/pushes to `main`/`master` (repos opt out with `git config agentlink.allowMain true`). When it blocks you, switch to a branch — never bypass it with `--no-verify` or by editing git config unless the user explicitly asks.
-- **Honor lessons**: When touching areas related to recorded lessons (e.g. rename operations, loading UX, branch commits), ensure compliance with the lesson guidelines. Detailed lesson bodies in `feedback/lessons/` are consulted on-demand when relevant.
-- **Capture**: When a user explicitly corrects a result or recurring failures occur, record the durable lesson.
-- **Never auto-promote**: A lesson becomes a rule only with explicit human approval.
+- **Reference**: `~/.config/agent-link/feedback/INDEX.md` lists durable lessons learned from past corrections and recurring failures. When touching related areas (renames, loading UX, branch commits, …), follow them; full lesson bodies in `feedback/lessons/` are read on demand.
+- **Capture**: when a user explicitly corrects a result, or the same check fails twice on one task, hand the incident to `retrospective`.
+- **Never auto-promote**: a lesson becomes a rule only with explicit human approval.
+- **Commits are never autonomous**: "진행" / "proceed" approves code changes only. Stage and present a review packet (staged files, Korean Before/After, proposed message); run `git commit` / `git push` only after the user explicitly approves.
+- **Branch guard hook**: a global git hook blocks direct commits/pushes to `main`/`master` (repos opt out with `git config agentlink.allowMain true`). When it blocks you, switch to a branch — never bypass it with `--no-verify` or by editing git config unless the user explicitly asks.
 
-## 7. Antigravity (AGY) Skill Harnessing Mandate
+## 8. Runtime Notes
 
-> Applies only in the Antigravity CLI runtime. Claude Code and Codex ignore this section — they load skills through their own `Skill` mechanism and delegate with their own agent tools.
+The agent prompts are shared by Claude Code, Codex, and Antigravity (generated from `team/`). Translate the generic wording to the runtime you are in:
 
-In the Antigravity CLI runtime, skills are injected as filesystem paths under `<skills>` rather than invoked via an interactive `Skill` tool:
+| Generic wording | Claude Code | Codex | Antigravity (AGY) |
+| --- | --- | --- | --- |
+| "hand off to `x`" | `Agent` tool with `subagent_type: x` | sub-agents return to the parent thread, which delegates to `x` (names use underscores, e.g. `code_reviewer`) | `invoke_subagent` |
+| "use the `x` skill" | `Skill` tool (preloaded skills are already in context) | invoke the installed skill | `view_file` the skill's `SKILL.md` before acting, and name its absolute path when delegating |
+| "search the code" | `Grep` / `Glob` | `rg` / `rg --files` | `grep_search` / `find_by_name` |
 
-- **Explicit Skill Reading**: Before implementing code, refactoring, or performing a code review in any domain with an available skill, you **MUST view the target `SKILL.md` via `view_file`** to load the exact rules into active context. Relying purely on internal/parametric memory without viewing the skill file violates Gate B.
-- **Delegation with Skill Binding**: When dispatching a sub-agent via `invoke_subagent`, the prompt **MUST explicitly name the required skills and specify their absolute paths** (e.g. `~/.config/agent-link/.agents/skills/<skill>/SKILL.md`), instructing the subagent to view the skill file as its very first step.
+In Antigravity, skills are filesystem paths, not a tool: acting from memory instead of reading an assigned `SKILL.md` fails the rule check.

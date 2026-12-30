@@ -1,0 +1,7 @@
+mcpServers:
+  - context7
+tools:
+  - "*"
+model: sonnet
+effort: medium
+color: red

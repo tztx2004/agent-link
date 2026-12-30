@@ -1,0 +1,9 @@
+model: pro
+enable_write_tools: true
+enable_subagent_tools: true
+enable_mcp_tools: true
+skills:
+  - typescript-advanced-types
+  - golang-pro
+  - golang-patterns
+  - golang-testing

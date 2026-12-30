@@ -1,0 +1,9 @@
+model: pro
+enable_write_tools: true
+enable_subagent_tools: true
+enable_mcp_tools: true
+skills:
+  - dockerfile-validator
+  - k8s-yaml-validator
+  - github-actions-validator
+  - bash-script-validator

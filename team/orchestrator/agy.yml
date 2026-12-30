@@ -1,0 +1,10 @@
+model: pro
+enable_write_tools: true
+enable_subagent_tools: true
+enable_mcp_tools: true
+skills:
+  - grilling
+  - domain-modeling
+  - spec-driven-development
+  - documentation-and-adrs
+  - handoff

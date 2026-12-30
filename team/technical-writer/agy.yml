@@ -1,0 +1,8 @@
+model: pro
+enable_write_tools: true
+enable_subagent_tools: true
+enable_mcp_tools: true
+skills:
+  - documentation-and-adrs
+  - spec-driven-development
+  - humanizer

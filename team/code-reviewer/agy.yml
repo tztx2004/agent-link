@@ -1,0 +1,17 @@
+model: pro
+enable_write_tools: true
+enable_subagent_tools: true
+enable_mcp_tools: true
+skills:
+  - readability
+  - predictability
+  - cohesion
+  - coupling
+  - typescript-advanced-types
+  - vercel-composition-patterns
+  - vercel-react-best-practices
+  - web-design-guidelines
+  - tanstack-query-best-practices
+  - golang-patterns
+  - agent-browser
+  - humanizer

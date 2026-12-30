@@ -1,0 +1,1 @@
+Read-only specialist for mapping unfamiliar codebases, tracing execution paths, locating ownership, and identifying change impact before implementation begins. Codex only — Claude Code has a built-in Explore agent.

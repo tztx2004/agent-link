@@ -1,0 +1,12 @@
+mcpServers:
+  - context7
+tools:
+  - "*"
+skills:
+  - grilling
+  - domain-modeling
+  - spec-driven-development
+  - documentation-and-adrs
+model: opus
+effort: medium
+color: cyan
