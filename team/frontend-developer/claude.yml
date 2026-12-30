@@ -1,0 +1,14 @@
+mcpServers:
+  - context7
+tools:
+  - "*"
+skills:
+  - readability
+  - predictability
+  - cohesion
+  - coupling
+  - vercel-composition-patterns
+  - vercel-react-best-practices
+model: sonnet
+effort: medium
+color: purple

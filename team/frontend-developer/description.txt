@@ -1,0 +1,1 @@
+Senior React / Next.js / TypeScript engineer for UI components, pages, client logic, data fetching, styling (Tailwind or Panda CSS), Feature-Sliced Design structure, and behavior-preserving refactors. Also reviews existing UI for quality gaps ("이 컴포넌트 점검해줘").

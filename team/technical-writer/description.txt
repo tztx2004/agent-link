@@ -1,0 +1,1 @@
+Technical documentation specialist for ADRs, specs and task documents that a docs-first workflow requires before implementation, API and setup docs, and documentation that has drifted from the code. Use when the deliverable is a document rather than code.

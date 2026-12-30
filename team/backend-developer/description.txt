@@ -1,0 +1,1 @@
+Senior server-side engineer for any backend language the project uses (TypeScript/JavaScript, Go, …). Use for API endpoints, gRPC/REST services, database schemas and migrations, auth/session logic, webhooks and integrations, background jobs, concurrency, and server-side business rules.

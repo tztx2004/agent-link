@@ -1,0 +1,2 @@
+sandbox_mode = "danger-full-access"
+skills = ["grilling", "domain-modeling", "spec-driven-development", "documentation-and-adrs", "handoff"]

@@ -1,5 +1,7 @@
 # Codex Multi-Agent Workflow
 
+Shared rules: `~/.config/agent-link/rules/core_rules.md` and `~/.config/agent-link/rules/verification.md`. The agents in `~/.codex/agents/` are generated from agent-link's `team/` folder.
+
 ## Global Conventions
 
 - Always respond to the user in Korean.
@@ -27,10 +29,13 @@ Handle a task directly from the primary thread or active agent for focused, boun
 Delegate to one specialist when the task belongs to one clear domain and that specialist's focused instructions or skills would materially improve the result:
 
 - Repository exploration, execution tracing, ownership mapping, or impact analysis: `codebase_explorer`.
-- React, Next.js, TypeScript UI, accessibility, client behavior, or frontend tests: `frontend_developer`.
-- APIs, server-side logic, persistence, validation, authentication, authorization, or backend tests: `backend_developer`.
-- Independent review of an existing change (when high-risk or requested): `code_reviewer`.
-- Acceptance validation, regression testing, or defect reproduction (when high-risk or requested): `qa_engineer`.
+- React, Next.js, TypeScript UI, styling, FSD structure, behavior-preserving refactors, or frontend tests: `frontend_developer`.
+- APIs, server-side logic in any language (TypeScript, Go, …), persistence, validation, authentication, authorization, or backend tests: `backend_developer`.
+- Docker, Kubernetes, CI workflows, shell automation, or monorepo build tooling: `devops_engineer`.
+- ADRs, specs, task docs, or API/setup documentation: `technical_writer`.
+- Independent review plus acceptance validation of an existing change (when high-risk or requested): `code_reviewer`.
+- Recording a lesson after a user correction or a repeated failure: `retrospective`.
+- chan-tech blog posts: `tistory_editor`.
 
 ### Multi-Agent Orchestration
 
@@ -59,7 +64,7 @@ Hard-risk conditions include authentication, authorization, payments, database m
 
 ## Review and QA Gates (Selective)
 
-- **Selective invocation**: Route through `code_reviewer` and `qa_engineer` only for high-risk changes (e.g., authentication, security boundaries, database migrations, public API breaking changes) or when explicitly requested by the user.
+- **Selective invocation**: Route through `code_reviewer` only for high-risk changes (e.g., authentication, security boundaries, database migrations, public API breaking changes) or when explicitly requested by the user.
 - **Self-verification for routine tasks**: For standard, focused, or low-risk implementations, empirical self-verification with real command outputs (tests, linter, typecheck, build) by the implementer is sufficient. Do not add review/QA chain overhead for routine tasks.
 - If an invoked review or QA finds a reproducible defect, return the smallest remediation task to the responsible implementation specialist.
 - Request targeted re-review and repeat only the necessary QA checks after remediation.

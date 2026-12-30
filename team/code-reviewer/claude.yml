@@ -1,0 +1,13 @@
+mcpServers:
+  - context7
+tools:
+  - "*"
+skills:
+  - readability
+  - predictability
+  - cohesion
+  - coupling
+  - agent-browser
+model: opus
+effort: medium
+color: blue

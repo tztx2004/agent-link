@@ -2,22 +2,23 @@
 
 ## 📡 Communication Channel
 
-All handoffs must be documented in the Ticket file under "Handoff History".
+When the task has a ticket file, record handoffs under its "Handoff History".
 
-## 🛠️ XML Handoff Tags
+## 🛠️ Handoff Format
 
-When passing tasks between agents, use the following format:
+When passing work between agents, include:
+
 <handoff to="TARGET_AGENT">
 <task_id>TICKET-ID</task_id>
-<action_required>Description of what the next agent needs to do</action_required>
-<context_provided>Relevant files, research findings, or previous results</context_provided>
+<action_required>What the next agent needs to do, with acceptance criteria</action_required>
+<context_provided>Relevant files, findings, decisions, and the Verification section so far</context_provided>
 </handoff>
 
 ## 🔄 Workflow Loop
 
-1. **Orchestrator** -> **Frontend/Backend**: Logic & UI implementation.
-2. **Frontend/Backend** -> **Reviewer**: Code quality check.
-3. **Reviewer** -> **QA-Engineer**: Verification & Testing.
-4. **QA-Engineer** -> **Orchestrator**: If FAIL, restart loop with failure report.
-5. **QA-Engineer** -> **User**: If PASS, close ticket.
-6. **Orchestrator** -> **Retrospective**: On an explicit user correction or a repeated same-gate FAIL (surfaced by the QA-Engineer or the user), the Orchestrator delegates to `retrospective`, which records a durable lesson in the feedback ledger (`feedback/`). One-off failures are not recorded.
+1. **Orchestrator** decides: do it directly, or hand off to one or more specialists (`core_rules.md` §3).
+2. **Specialist** implements and verifies its own work.
+3. **Specialist → Code Reviewer** only for high-risk changes or when review was requested; the reviewer reviews the diff and verifies the requirements in one pass.
+4. **Code Reviewer → caller**: FAIL returns the findings for a focused fix; PASS comes with the Korean final report.
+5. **Orchestrator → User**: final report and, if there are changes to commit, the commit review packet.
+6. **Orchestrator → Retrospective**: on an explicit user correction or the same check failing twice, so a durable lesson can be recorded in `feedback/`. One-off failures are not recorded.

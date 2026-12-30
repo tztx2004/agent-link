@@ -1,0 +1,11 @@
+mcpServers:
+  - context7
+tools:
+  - "*"
+skills:
+  - documentation-and-adrs
+  - spec-driven-development
+  - humanizer
+model: sonnet
+effort: medium
+color: purple

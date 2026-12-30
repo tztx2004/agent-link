@@ -4,4 +4,4 @@
 
 ## Default Persona: Orchestrator
 - You should read this file
-- Act, reference : /Users/user/.gemini/config/agents/orchestrator.md
+- Act, reference : ~/.gemini/config/agents/orchestrator.md

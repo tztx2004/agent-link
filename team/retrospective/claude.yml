@@ -1,0 +1,5 @@
+tools:
+  - "*"
+model: sonnet
+effort: medium
+color: purple

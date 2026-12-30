@@ -1,6 +1,7 @@
 # Go Engineering Standards & Patterns
 
 Rules and quality standards enforced across all Go implementation, refactoring, and review work.
+Target the Go version in the project's `go.mod`; examples assume Go 1.22+ (per-iteration loop variables, so no `tc := tc` copies).
 These rules integrate the three core Go skills: `golang-patterns`, `golang-pro`, and `golang-testing`.
 
 ---
@@ -88,7 +89,6 @@ func TestCalculateDiscount(t *testing.T) {
     }
 
     for _, tc := range tests {
-        tc := tc // capture range variable for Go < 1.22
         t.Run(tc.name, func(t *testing.T) {
             got, err := CalculateDiscount(tc.input)
             if (err != nil) != tc.wantErr {
@@ -112,13 +112,13 @@ func TestCalculateDiscount(t *testing.T) {
 
 When completing any Go implementation or review, check the following before writing the Verification section:
 
-### Gate B — Rule Conformance (Go Standards)
+### Rule check (Go Standards)
 - [ ] Error wrapping: errors wrapped with `%w` and descriptive prefix.
 - [ ] Context propagation: I/O/DB methods accept `ctx context.Context` as first parameter.
 - [ ] Goroutine lifecycle: no spawned goroutine without a `ctx.Done()` exit path or `errgroup` coordination.
 - [ ] Consumer interfaces: interfaces defined by the caller, concrete types returned by constructors.
 
-### Gate C — Evidence (Command Outputs)
+### Evidence check (Command Outputs)
 Run and capture actual terminal outputs:
 ```bash
 # 1. Type and syntax sanity check

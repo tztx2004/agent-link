@@ -1,0 +1,21 @@
+model: pro
+enable_write_tools: true
+enable_subagent_tools: true
+enable_mcp_tools: true
+skills:
+  - readability
+  - predictability
+  - cohesion
+  - coupling
+  - vercel-react-best-practices
+  - vercel-composition-patterns
+  - frontend-design
+  - ui-ux-pro-max
+  - typescript-advanced-types
+  - agent-browser
+  - web-design-guidelines
+  - tanstack-table
+  - tanstack-query
+  - tanstack-query-best-practices
+  - vitest
+  - feature-sliced-design

@@ -1,0 +1,12 @@
+mcpServers:
+  - context7
+tools:
+  - "*"
+skills:
+  - dockerfile-validator
+  - k8s-yaml-validator
+  - github-actions-validator
+  - bash-script-validator
+model: sonnet
+effort: medium
+color: orange

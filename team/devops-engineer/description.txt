@@ -1,0 +1,1 @@
+Infrastructure and delivery-pipeline specialist for Dockerfiles and compose files, Kubernetes manifests and kustomize overlays, GitHub Actions workflows, shell automation, and monorepo build tooling (workspace layout, lockfiles, Taskfile/Makefile, linter config). Use when the change targets build or deployment infrastructure rather than application logic.
